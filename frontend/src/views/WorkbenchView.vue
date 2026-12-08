@@ -50,6 +50,9 @@
           <td v-for="column in meta.fields" :key="column">{{ row[column] ?? '—' }}</td>
           <td>{{ row.status }}</td>
           <td class="row-actions">
+            <RouterLink v-if="meta.key === 'defect'" class="link" :data-testid="`detail-${row.id}`" :to="`/defect/detail/${row.id}`">
+              详情/轮次
+            </RouterLink>
             <button
               v-for="action in meta.actions"
               :key="action"

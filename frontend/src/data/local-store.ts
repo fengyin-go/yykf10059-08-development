@@ -100,6 +100,55 @@ async function idbGetAll(storeName: string): Promise<unknown[]> {
 // ── localStorage 回退 ──
 const STORAGE_KEY = 'patrol-notes:entries'
 
+// 手机端 /desk 与工作台同源，约定用 localStorage 传递离线收件箱与复发照片。
+export const MOBILE_INBOX_KEY = 'patrol-notes:mobile-inbox'
+export const PHOTO_BLOB_KEY = 'patrol-notes:photo-blobs'
+
+const memoryBlobs: Record<string, string> = {}
+let memoryInbox: import('./types').MobileInboxItem[] | null = null
+
+export function readMobileInbox(): import('./types').MobileInboxItem[] {
+  if (memoryInbox) return memoryInbox
+  memoryInbox = readRawStorage<import('./types').MobileInboxItem[]>(MOBILE_INBOX_KEY, [])
+  return memoryInbox
+}
+
+export function writeMobileInbox(items: import('./types').MobileInboxItem[]): void {
+  memoryInbox = items
+  writeRawStorage(MOBILE_INBOX_KEY, items)
+}
+
+export function readRawStorage<T>(key: string, fallback: T): T {
+  if (typeof window === 'undefined' || !window.localStorage) return fallback
+  const raw = window.localStorage.getItem(key)
+  if (!raw) return fallback
+  try {
+    return JSON.parse(raw) as T
+  } catch {
+    return fallback
+  }
+}
+
+export function writeRawStorage(key: string, value: unknown): void {
+  if (typeof window === 'undefined' || !window.localStorage) return
+  try {
+    window.localStorage.setItem(key, JSON.stringify(value))
+  } catch {
+    // 配额不足等情况由调用方提示
+  }
+}
+
+export function putPhotoBlob(photoKey: string, dataUrl: string): void {
+  memoryBlobs[photoKey] = dataUrl
+  const all = readRawStorage<Record<string, string>>(PHOTO_BLOB_KEY, {})
+  all[photoKey] = dataUrl
+  writeRawStorage(PHOTO_BLOB_KEY, all)
+}
+
+export function getPhotoBlob(photoKey: string): string | undefined {
+  return memoryBlobs[photoKey] ?? readRawStorage<Record<string, string>>(PHOTO_BLOB_KEY, {})[photoKey]
+}
+
 function readStorage(): Record<string, EntryRow[]> {
   const fallback = clone(SEED_ROWS)
   if (typeof window === 'undefined' || !window.localStorage) return fallback

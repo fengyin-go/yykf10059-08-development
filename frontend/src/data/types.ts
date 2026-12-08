@@ -75,3 +75,20 @@ export type PatrolProgress = {
 
 /** 网络状态 */
 export type NetworkStatus = 'online' | 'offline' | 'reconnecting'
+
+/** 手机端（/desk）离线投递、由工作台接收处理的条目 */
+export type MobileInboxItem = {
+  id: string
+  kind: 'reopen' | 'observation'
+  defectId?: number
+  ticketId?: number
+  photoKey?: string
+  photoName?: string
+  photoData?: string
+  note: string
+  operator: string
+  createdAt: number
+  state: '待接收' | '已接收' | '已忽略'
+  resultTicketId?: number
+  message?: string
+}

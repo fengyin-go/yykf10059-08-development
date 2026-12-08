@@ -46,6 +46,7 @@ const navModules = [
   { label: "签到记录", path: "/checkin" },
   { label: "读数抄表", path: "/reading" },
   { label: "缺陷登记", path: "/defect" },
+  { label: "缺陷复检", path: "/reinspection" },
   { label: "现场拍照", path: "/photo" },
   { label: "温度记录", path: "/temp" },
   { label: "振动检测", path: "/vibration" },

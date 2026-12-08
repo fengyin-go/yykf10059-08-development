@@ -29,4 +29,40 @@
   </div>
   <div id="items"></div>
 </section>
-</main><script type="module" src="./main.js"></script></body></html>
+<section>
+  <h2>缺陷复发复开</h2>
+  <p>对已结案缺陷拍摄复发照片，离线提交后由工作台接收并复开复检单；同一张照片重复提交只产生一张单。</p>
+  <form id="reopen-form">
+    <label
+      >选择已结案缺陷
+      <select id="reopen-defect" required></select
+    ></label>
+    <label
+      >复发照片
+      <input id="reopen-photo" type="file" accept="image/*" capture="environment" required
+    /></label>
+    <small id="reopen-photo-key">尚未选择照片</small>
+    <label
+      >复发说明<textarea id="reopen-note" maxlength="500" placeholder="复发部位、现象与初判"></textarea>
+    </label>
+    <label
+      >复检员<input id="reopen-operator" maxlength="40" autocomplete="name" placeholder="本班复检员姓名"
+    /></label>
+    <p><button id="reopen-submit">提交复开申请</button></p>
+  </form>
+  <details>
+    <summary>已派出复检员：交回独立现场观察</summary>
+    <form id="observation-form">
+      <label
+        >复检单号
+        <select id="observation-ticket" required></select
+      ></label>
+      <label
+        >现场观察<textarea id="observation-text" required maxlength="800"></textarea>
+      </label>
+      <p><button class="secondary" type="submit">交回观察</button></p>
+    </form>
+  </details>
+  <div id="reopen-items"></div>
+</section>
+</main><script type="module" src="./main.js"></script><script type="module" src="./reopen.js"></script></body></html>

@@ -84,7 +84,7 @@ const modules = ref<{ name: string; created: number; pending: number; abnormal: 
 function getModulePath(name: string): string {
   const map: Record<string, string> = {
     '巡检区域': '/area', '巡检路线': '/route', '设备清册': '/equipment', '签到记录': '/checkin',
-    '读数抄表': '/reading', '缺陷登记': '/defect', '现场拍照': '/photo', '温度记录': '/temp',
+    '读数抄表': '/reading', '缺陷登记': '/defect', '缺陷复检': '/reinspection', '现场拍照': '/photo', '温度记录': '/temp',
     '振动检测': '/vibration', '润滑记录': '/lubrication', '清洁记录': '/clean', '备件核对': '/spare',
     '工具借还': '/tool', '随手笔记': '/note', '离线草稿': '/draft', '日志复核': '/review',
     '巡检日报': '/report', '班次交接': '/handover', '告警推送': '/alert', '巡检汇总': '/bundle',

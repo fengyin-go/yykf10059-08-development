@@ -61,3 +61,9 @@ export async function getDefectSeverityStats(): Promise<{ total: number; serious
     pending: defects.filter(d => d.pending).length,
   }
 }
+
+// ── 复开入口：只有已结案（已确认）的缺陷能凭复发照片重开复检单 ──
+export function isDefectReopenable(defect: EntryRow | undefined): boolean {
+  return !!defect && defect.status === "已确认"
+}
+
